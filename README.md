@@ -16,6 +16,10 @@ Built with [Eleventy](https://www.11ty.dev/). Every push to `main` rebuilds the 
 1. Put the file, and its answer key if there is one, in `content/practice/`.
 2. Add an entry to `src/_data/practice.yml` (title, unit, file, and optionally answers).
 
+## Adding a Shiny app (interactive demo)
+
+Put the app in its own folder in `apps/` (see `apps/README.md`) and list it in `tutorials.yml` with `kind: demo`. The build exports it with Shinylive, so it runs in the browser with no Shiny server.
+
 ## Units
 
 The sections on both pages come from `src/_data/units.yml`, which follows the unit headings of the textbook, *Introduction to Statistics in the Psychological Sciences* (<https://umsystem.pressbooks.pub/isps/>).
@@ -23,7 +27,8 @@ The sections on both pages come from `src/_data/units.yml`, which follows the un
 ## Other files
 
 - `src/` holds the page templates (`index.njk`, `tutorials/`, `practice/`) and the stylesheet.
-- `content/` is copied to the site as-is: the knitted tutorials, the CLT app page, practice files and images.
+- `content/` is copied to the site as-is: the knitted tutorials, practice files and images.
+- `apps/` holds the Shiny apps; `scripts/export-apps.R` turns them into Shinylive pages during the build.
 - `make_preview.py` builds `preview/`, a copy you can open straight from disk.
 
 The build stops with a clear message if a data file points to a tutorial folder, code file or practice file that doesn't exist.
