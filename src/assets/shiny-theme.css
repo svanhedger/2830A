@@ -1,0 +1,16 @@
+/* Site style for Shiny apps, added to the app inside the demo page. */
+html,body{background:#fff!important}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;color:#221f2b!important;margin:0!important}
+.container-fluid{padding:1.5rem 1.5rem 1rem!important}
+h1,h2,h3,h4{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif!important;color:#0c0249!important}
+a{color:#b3102a}
+.btn,.btn-default,.action-button{background:#e31838!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:.75rem 1.4rem!important;font-weight:600!important;font-size:1rem!important;box-shadow:0 8px 20px -8px rgba(227,24,56,.6)!important;transition:transform .15s}
+.btn:hover,.btn-default:hover,.action-button:hover{transform:translateY(-2px);background:#b3102a!important}
+.btn:focus-visible{outline:3px solid #0c0249!important;outline-offset:3px}
+.shiny-text-output{margin:.15rem 0;color:#221f2b}
+.app-stats{margin:1.2rem 0 1rem;padding:.8rem 1rem;border-left:3px solid #e31838;background:#fbe9ec80}
+.app-stats .shiny-text-output:empty{display:none}
+.shiny-plot-output img,.shiny-image-output img{border:3px solid #0c0249;max-width:100%}
+.form-control,select,input{border-radius:8px!important;border:1px solid #e9e2dc!important}
+.irs--shiny .irs-bar,.irs--shiny .irs-single,.irs--shiny .irs-from,.irs--shiny .irs-to{background:#0c0249!important;border-color:#0c0249!important}
+pre,.shiny-text-output.noplaceholder{font-family:ui-monospace,Menlo,Consolas,monospace}

@@ -1,5 +1,8 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { load as yamlLoad } from "js-yaml";
+import markdownIt from "markdown-it";
+
+const md = markdownIt({ html: false, typographer: true });
 import fs from "node:fs";
 import path from "node:path";
 
@@ -25,6 +28,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("yml", (c) => yamlLoad(c));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "content": "." });
 
+  eleventyConfig.addFilter("md", (s) => md.render(s || ""));
   eleventyConfig.addFilter("where", (arr, k, v) => (arr || []).filter((x) => x[k] === v));
   // A button for a practice file; its label (PDF, DOCX) comes from the extension.
   eleventyConfig.addFilter("fileLink", (file, label, placeholder) => {
@@ -52,6 +56,10 @@ export default function (eleventyConfig) {
       for (const f of [p.file, p.answers].filter(Boolean))
         if (!fs.existsSync(`content/practice/${f}`)) throw new Error(`practice.yml: content/practice/${f} not found`);
     }
+    const appEntries = data("apps.yml").map((a) => a.name);
+    const appDirs = fs.existsSync("apps") ? fs.readdirSync("apps").filter((d) => fs.statSync(`apps/${d}`).isDirectory()) : [];
+    for (const d of appDirs) if (!appEntries.includes(d)) throw new Error(`apps/${d} has no entry in src/_data/apps.yml`);
+    for (const a of appEntries) if (!appDirs.includes(a)) throw new Error(`apps.yml: "${a}" has no folder apps/${a}/`);
     const tdir = path.join(out, "tutorials");
     for (const d of fs.readdirSync(tdir)) {
       const f = path.join(tdir, d, "index.html");
