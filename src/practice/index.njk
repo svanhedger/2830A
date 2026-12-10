@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: Practice Problems
+kicker: Psychology 2830A
+fig: {src: /img/norm.png, alt: "Notebook sketch of the standard normal distribution (mean, median and mode = 0, sigma = 1) next to two doodled cats, one of them very grumpy.", w: 653, h: 400, caption: "Important statistics notes."}
+---
+{% include "page-head.njk" %}
+<section class="block">
+ <div class="wrap with-figure">
+  <div>
+   <h2>About This Page</h2>
+   <p class="intro">This is where you'll be able to access practice problems...eventually. If you're currently enrolled in the course, just check the Brightspace page. If you're not enrolled in the course, why do you need practice problems? Who are you - <em>me</em>??</p>
+   <p class="note">Problem sets are grouped by the units of our textbook, <a href="{{ site.textbook.url }}"><cite>{{ site.textbook.title }}</cite></a> (opens the textbook site).</p>
+  </div>
+  {% include "figure.njk" %}
+ </div>
+</section>
+
+<section class="block units">
+ <div class="wrap">
+{%- for u in units %}
+{%- set items = practice | where("unit", u.id) %}
+{%- if items.length or u.url %}
+  <section class="unit" id="{{ u.id }}">
+   <header class="unit-head">
+    <span class="kicker">{{ u.label }}</span>
+    <h2>{{ u.title }}</h2>
+    {%- if u.url %}<a class="unit-book" href="{{ u.url }}">Read {{ u.label }} in the textbook</a>{% endif %}
+   </header>
+   {%- if items.length %}
+   <ul class="items">
+   {%- for p in items %}
+    <li{% if p.placeholder %} class="placeholder"{% endif %}>
+     <span class="item-title">{{ p.title }}{% if p.placeholder %} <span class="tag">Placeholder</span>{% endif %}</span>
+     {%- if p.note %}<span class="item-note">{{ p.note }}</span>{% endif %}
+     <span class="item-links">
+      {{ p.file | fileLink("Problems", p.placeholder) | safe }}
+      {%- if p.answers %}{{ p.answers | fileLink("Answers", p.placeholder) | safe }}{% endif %}
+     </span>
+    </li>
+   {%- endfor %}
+   </ul>
+   {%- else %}
+   <p class="empty">No practice problems for this unit yet.</p>
+   {%- endif %}
+  </section>
+{%- endif %}
+{%- endfor %}
+ </div>
+</section>

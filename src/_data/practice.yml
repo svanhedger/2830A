@@ -1,0 +1,42 @@
+# Practice problems, listed on the Practice Problems page under their unit.
+#
+# To add a problem set:
+#   1. Put the file (PDF or DOCX) in content/practice/.
+#   2. Add an entry below. Entries show in the order written here.
+#
+# Fields: title, unit (an id from units.yml), file (file name in content/practice/),
+# answers (optional: file name of the answer key), note (optional, one line).
+# The PDF / DOCX label comes from the file's extension.
+# placeholder: true shows the entry greyed out with no working link (for layout only);
+# delete those lines once real files are in place.
+
+- title: Describing data
+  unit: unit-1
+  file: unit1-describing-data.pdf
+  answers: unit1-describing-data-answers.pdf
+  placeholder: true
+- title: z-scores and the normal distribution
+  unit: unit-1
+  file: unit1-z-scores.docx
+  placeholder: true
+
+- title: One-sample t-tests
+  unit: unit-2
+  file: unit2-one-sample-t.pdf
+  answers: unit2-one-sample-t-answers.pdf
+  placeholder: true
+- title: Independent- and paired-samples t-tests
+  unit: unit-2
+  file: unit2-two-sample-t.docx
+  answers: unit2-two-sample-t-answers.docx
+  placeholder: true
+
+- title: One-way ANOVA
+  unit: unit-3
+  file: unit3-anova.pdf
+  answers: unit3-anova-answers.pdf
+  placeholder: true
+- title: Correlation and regression
+  unit: unit-3
+  file: unit3-correlation-regression.pdf
+  placeholder: true
