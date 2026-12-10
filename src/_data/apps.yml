@@ -20,13 +20,17 @@
 - name: CLT
   title: Mystery Distribution!!
   kicker: Interactive demo · Central limit theorem
-  subtitle: Psychology 2830A, Section 551
+  subtitle: Psychology 2830A
   intro: |
-    You are a super cool researcher studying a population. You're interested in learning about how many times the individuals from your population of interest (Canadians who own more than five cats) say 'fishsticks' in a 24-hour period. There's only one small problem: You have no idea what the population parameters are. What is the population's mean (mu)? What is the population's standard deviation (sigma)?
+    You are a super cool researcher studying a population. You're interested in learning about how many times the individuals from your population of interest (Canadians who own more than five cats) say 'fishsticks' in a 24-hour period. 
 
-    Collecting observations from the entire population is not feasible (in this case, it's around 100,000 people), so we'll use the central limit theorem to learn more about the population parameters.
+    Unfortunately, this research - despite being *mega* interesting to you and potentially society-altering - doesn't exactly attract a ton of grant money. Thus, collecting observations from the entire population of interest (*N* = 100,000 people), is simply not possible. Does this mean that you'll never know the answer to your question? Not at all! The central limit theorem can help us learn more about the population parameters.
+
+    Rather than collect observations from all 100,000 individuals, what if you calculated the mean from a much smaller random sample (*n* = 30)? How well would these observations align with the population parameters, especially if you repeated this sampling process a bunch of times? Taking a random sample, calculating and recording a statistic (e.g., the mean), and then repeating that process a bunch of times is what we are talking about when we refer to a *sampling distribution*.
   how: |
-    Press the button below to generate a random sample. Based on the central limit theorem and law of large numbers, we'll set the sample size at 30. Just to be clear, what this means is that every time you press the button, you are taking a new random sample of 30 individuals from the larger population (100,000).
+    Press the button below to generate a random sample (*n* = 30). Just to be clear, what this means is that every time you press the button, you are taking a new random sample of 30 individuals from the larger population (100,000). Press the button as many times as you wish to see the sampling distribution emerge. For the clearest results, it's best to click the button at least 100 times (it'll be good practice for when you want to play Cookie Clicker). Assuming you click the button 100 times, this means that you would be generating a sampling distribution based on 3,000 observations (*n* = 30 per sample * 100 samples). Surely, this is not enough information to make a guess about the population parameters, right?  RIGHT?? 
+    
+    <span style="color: red;">(Spoiler: It is. And don't call me Shirley.)</span>
   height: 640
   reveal:
     button: Reveal the Distribution!
