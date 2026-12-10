@@ -227,3 +227,20 @@ section.block:has(+ .units){padding-bottom:1rem}
 .kind{text-decoration:none;transition:transform .15s,box-shadow .15s}
 .kind:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(12,2,73,.5)}
 .kind-demo:hover,.kind-r-tutorial:hover{color:#fff}.kind-read-more:hover{color:var(--red-dark)}
+/* Shiny demo pages */
+.prose{max-width:46rem;font-size:1.08rem}
+.prose p{margin:0 0 1rem}
+.app-page h2.how{font-size:1.35rem;margin:1.6rem 0 .6rem}
+.app-shell{position:relative;margin:1.5rem 0 2rem;border:1px solid var(--line);border-top:3px solid var(--navy);background:#fff}
+.app-frame{display:block;width:100%;border:0;min-height:300px;transition:height .2s}
+.app-loading{position:absolute;left:1.5rem;top:1.2rem;margin:0;color:var(--muted);font-style:italic}
+.reveal{margin-top:1rem}
+.reveal-btn{font:inherit;font-weight:600;border:0;cursor:pointer;font-size:1.05rem}
+.reveal-body{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+.reveal-grid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:2.5rem;align-items:start}
+@media (max-width:760px){.reveal-grid{grid-template-columns:1fr;gap:1.5rem}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin:0 0 1.5rem}
+.stats div{padding:.8rem 1rem;border-left:3px solid var(--red);background:var(--blush)}
+.stats dt{font:600 .85rem/1.4 var(--sans);color:var(--red-dark)}
+.stats dd{margin:.2rem 0 0;font:700 1.6rem/1.2 var(--serif);color:var(--navy)}
+.reveal .prose strong{color:var(--navy)}

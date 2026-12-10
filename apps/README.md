@@ -1,7 +1,10 @@
 # Shiny apps
 
 Each folder here is one Shiny app, published as an interactive demo at
-`svanhedger.github.io/2830A/<folder>/`. The build turns it into a
+`svanhedger.github.io/2830A/<folder>/`. That page is built in the site's style from
+`src/_data/apps.yml` (title, intro text, "How this works", and an optional
+"reveal" section with a picture, numbers and text), with the live app in the middle.
+The app itself gets the site's fonts, colours and buttons automatically. The build turns it into a
 [Shinylive](https://posit-dev.github.io/r-shinylive/) app, which runs R inside the
 visitor's browser, so no Shiny server (or Posit account) is needed.
 
@@ -9,8 +12,13 @@ visitor's browser, so no Shiny server (or Posit account) is needed.
 
 1. Make a folder here, e.g. `apps/Power/`, with `app.R` (or `ui.R` and `server.R`)
    and any data files the app reads. Use paths relative to the app folder.
-2. Add an entry to `src/_data/tutorials.yml` with `url: /Power/` and `kind: demo`.
-3. Push. The app appears at `svanhedger.github.io/2830A/Power/`.
+   Keep the R files to the interactive parts (inputs, buttons, outputs); put the
+   explanatory text in `apps.yml` instead.
+2. Add an entry for it to `src/_data/apps.yml` (copy the CLT one as a template).
+3. Add an entry to `src/_data/tutorials.yml` with `url: /Power/` and `kind: demo`.
+4. Push. The app appears at `svanhedger.github.io/2830A/Power/`.
+
+The build stops with a message if a folder in `apps/` has no `apps.yml` entry, or the other way round.
 
 ## Things to know
 
@@ -20,5 +28,5 @@ visitor's browser, so no Shiny server (or Posit account) is needed.
   a package isn't available.
 - The first visit downloads R into the browser, which takes a few seconds. Later visits
   use the cached copy.
-- To try an app locally: `shinylive::export("apps/Power", "site")` then
-  `httpuv::runStaticServer("site")` in R.
+- To try an app locally, run it in RStudio as usual (without the page text), or
+  `shinylive::export("apps/Power", "site")` then `httpuv::runStaticServer("site")`.

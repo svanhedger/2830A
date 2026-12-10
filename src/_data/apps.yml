@@ -1,0 +1,48 @@
+# Shiny apps (interactive demos). One entry per folder in apps/.
+# The page at svanhedger.github.io/2830A/<name>/ is built from this text, in the
+# same style as the rest of the site, with the live app in the middle.
+#
+# Fields:
+#   name:      the app's folder in apps/ (also the web address)
+#   title:     page heading
+#   kicker:    small red label above the heading (optional)
+#   subtitle:  line under the heading (optional)
+#   intro:     text above the app (Markdown: blank line = new paragraph, **bold**, *italics*)
+#   how:       "How this works" text, also above the app (optional, Markdown)
+#   height:    starting height of the app in pixels (optional; the page grows it to fit)
+#   reveal:    optional hidden section under the app, shown by a button
+#     button:  button text
+#     heading: heading of the revealed section (optional)
+#     image:   picture to show (put it in content/img/), with alt text
+#     stats:   list of label/value pairs shown in a row
+#     text:    Markdown text under the picture
+
+- name: CLT
+  title: Mystery Distribution!!
+  kicker: Interactive demo · Central limit theorem
+  subtitle: Psychology 2830A, Section 551
+  intro: |
+    You are a super cool researcher studying a population. You're interested in learning about how many times the individuals from your population of interest (Canadians who own more than five cats) say 'fishsticks' in a 24-hour period. There's only one small problem: You have no idea what the population parameters are. What is the population's mean (mu)? What is the population's standard deviation (sigma)?
+
+    Collecting observations from the entire population is not feasible (in this case, it's around 100,000 people), so we'll use the central limit theorem to learn more about the population parameters.
+  how: |
+    Press the button below to generate a random sample. Based on the central limit theorem and law of large numbers, we'll set the sample size at 30. Just to be clear, what this means is that every time you press the button, you are taking a new random sample of 30 individuals from the larger population (100,000).
+  height: 640
+  reveal:
+    button: Reveal the Distribution!
+    heading: The mystery population
+    image: /img/clt-population.png
+    alt: Histogram of the population of 100,000 values. The bars are all about the same height from 0 to 60, so the distribution is flat (uniform).
+    stats:
+      - label: Population mean (μ)
+        value: "29.87"
+      - label: Population standard deviation (σ)
+        value: "17.33"
+      - label: Expected standard error (σ / √30)
+        value: "≈ 3.164"
+    text: |
+      **Compare these to your sampling distribution.** The mean of your sampling distribution should be nearly identical to the population mean. This is a core element of the central limit theorem.
+
+      **The shape doesn't matter.** The sampling distribution approaches a normal distribution, regardless of the shape of the population distribution. In this example the population is uniform (flat), but clearly this did not matter: your histogram of sample means should still look roughly bell-shaped.
+
+      **The standard error.** The standard deviation of the sampling distribution (the standard error) is the population standard deviation divided by the square root of the sample size. With a population standard deviation of 17.33 and samples of 30, we'd expect a standard error of about 17.33 / √30 ≈ 3.164. The more times you clicked the "Generate a random sample" button, the closer your standard error should be to this value.

@@ -1,0 +1,58 @@
+---
+layout: base.njk
+pagination:
+  data: apps
+  size: 1
+  alias: app
+permalink: "/{{ app.name }}/"
+eleventyComputed:
+  title: "{{ app.title }}"
+---
+<section class="page-head">
+ <div class="wrap">
+  <span class="kicker">{{ app.kicker or "Interactive demo" }}</span>
+  <h1>{{ app.title }}</h1>
+  {%- if app.subtitle %}<p class="byline"><strong>{{ app.subtitle }}</strong></p>{% endif %}
+ </div>
+</section>
+
+<section class="block app-page">
+ <div class="wrap">
+  {%- if app.intro %}<div class="prose">{{ app.intro | md | safe }}</div>{% endif %}
+  {%- if app.how %}
+  <h2 class="how">How this works</h2>
+  <div class="prose">{{ app.how | md | safe }}</div>
+  {%- endif %}
+
+  <div class="app-shell">
+   <p class="app-loading" aria-live="polite">Loading the demo… The first visit takes a few seconds while R starts up in your browser.</p>
+   <iframe class="app-frame" src="/apps/{{ app.name }}/" title="{{ app.title }} (interactive demo)" style="height:{{ app.height or 640 }}px" loading="eager"></iframe>
+  </div>
+
+  {%- if app.reveal %}
+  <div class="reveal">
+   <button class="btn reveal-btn" type="button" aria-expanded="false" aria-controls="reveal-{{ app.name }}">{{ app.reveal.button }}</button>
+   <div class="reveal-body" id="reveal-{{ app.name }}" hidden>
+    {%- if app.reveal.heading %}<h2>{{ app.reveal.heading }}</h2>{% endif %}
+    <div class="reveal-grid">
+     {%- if app.reveal.image %}
+     <figure class="sketch"><img src="{{ app.reveal.image }}" alt="{{ app.reveal.alt }}"></figure>
+     {%- endif %}
+     <div>
+      {%- if app.reveal.stats %}
+      <dl class="stats">
+      {%- for s in app.reveal.stats %}
+       <div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+      {%- endfor %}
+      </dl>
+      {%- endif %}
+      {%- if app.reveal.text %}<div class="prose">{{ app.reveal.text | md | safe }}</div>{% endif %}
+     </div>
+    </div>
+   </div>
+  </div>
+  {%- endif %}
+ </div>
+</section>
+<link rel="prefetch" href="/assets/shiny-theme.css" id="shiny-theme" as="style">
+<script src="/assets/shiny-embed.js"></script>

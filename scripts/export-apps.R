@@ -1,6 +1,7 @@
 # Export every Shiny app in apps/ to a static Shinylive version in _site/.
 # apps/<Name>/ (with app.R, or ui.R + server.R) is published at
-# svanhedger.github.io/2830A/<Name>/. The apps run R in the visitor's browser
+# svanhedger.github.io/2830A/apps/<Name>/ and shown inside the site-styled page at
+# /2830A/<Name>/ (built by Eleventy from src/_data/apps.yml). The apps run R in the visitor's browser
 # (webR), so no Shiny server is needed.
 # Run after Eleventy has built _site/:  Rscript scripts/export-apps.R
 
@@ -13,6 +14,6 @@ if (length(apps) == 0) {
 }
 for (app in apps) {
   name <- basename(app)
-  message("Exporting ", app, " -> _site/", name, "/")
-  shinylive::export(app, "_site", subdir = name, quiet = TRUE)
+  message("Exporting ", app, " -> _site/apps/", name, "/")
+  shinylive::export(app, "_site", subdir = file.path("apps", name), quiet = TRUE)
 }
