@@ -1,0 +1,18 @@
+# The sections on the Tutorials and Practice Problems pages, in order.
+# They follow the unit headings of the course textbook. Tutorials and practice
+# problems point to a unit by its id (unit-1, unit-2, ...).
+- id: unit-1
+  label: Unit 1
+  title: Fundamentals of Statistics
+  url: https://umsystem.pressbooks.pub/isps/part/unit-1-fundamentals-of-statistics/
+- id: unit-2
+  label: Unit 2
+  title: Hypothesis Testing
+  url: https://umsystem.pressbooks.pub/isps/part/unit-2-hypothesis-testing/
+- id: unit-3
+  label: Unit 3
+  title: Additional Hypothesis Tests
+  url: https://umsystem.pressbooks.pub/isps/part/unit-3-additional-hypothesis-tests/
+- id: bonus
+  label: Bonus
+  title: Beyond the Textbook

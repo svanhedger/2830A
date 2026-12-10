@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: Tutorials
+kicker: Psychology 2830A
+fig: {src: /img/anova2.png, alt: "Pencil sketch of a winding road through the desert, with a billboard reading ANOVA HIGHWAY and a signpost pointing to an Irrelevant Detour.", w: 535, h: 587, caption: "Important statistics notes."}
+---
+{% include "page-head.njk" %}
+<section class="block">
+ <div class="wrap with-figure">
+  <div>
+   <h2>About This Page</h2>
+   <p class="intro">This is where you can access tutorials covering a variety of course topics. Each tutorial was created in R / RMarkdown, and the <a href="{{ site.code_url }}">code</a> for reproducing the tutorials is provided on this page as well. You know, just in case you're into that.</p>
+   <p class="note">Tutorials are grouped by the units of our textbook, <a href="{{ site.textbook.url }}"><cite>{{ site.textbook.title }}</cite></a> (opens the textbook site).</p>
+  </div>
+  {% include "figure.njk" %}
+ </div>
+</section>
+
+<section class="block units">
+ <div class="wrap">
+{%- for u in units %}
+{%- set items = tutorials | where("unit", u.id) %}
+  <section class="unit" id="{{ u.id }}">
+   <header class="unit-head">
+    <span class="kicker">{{ u.label }}</span>
+    <h2>{{ u.title }}</h2>
+    {%- if u.url %}<a class="unit-book" href="{{ u.url }}">Read {{ u.label }} in the textbook</a>{% endif %}
+   </header>
+   {%- if items.length %}
+   <ul class="items">
+   {%- for t in items %}
+    <li>
+     {%- if t.topic %}<span class="topic">{{ t.topic }}</span>{% endif %}
+     {%- set href = t.url or ('/tutorials/' + t.folder + '/') %}
+     <a class="item-title" href="{{ href }}">{{ t.title }}</a>
+     <span class="item-links">
+      {%- set kind = t.kind or "read-more" %}<a class="kind kind-{{ kind }}" href="{{ href }}" aria-label="{{ site.kinds[kind] }}: {{ t.title }}">{{ site.kinds[kind] }}</a>
+      {%- if t.code %}<a class="chip" href="https://github.com/svanhedger/2830A/blob/main/content/tutorials/resources/{{ t.code }}" aria-label="R Markdown code for {{ t.title }}">Code</a>{% endif %}
+     </span>
+    </li>
+   {%- endfor %}
+   </ul>
+   {%- else %}
+   <p class="empty">No tutorials for this unit yet.</p>
+   {%- endif %}
+  </section>
+{%- endfor %}
+ </div>
+</section>
