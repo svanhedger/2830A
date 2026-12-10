@@ -10,33 +10,40 @@
 # Fields: title, unit (an id from units.yml), folder, topic (optional small
 # label), code (optional: path of the .Rmd inside content/tutorials/resources/),
 # url (optional: use instead of folder for a page outside tutorials/, such as the CLT app),
-# kind (optional: shown as a label, e.g. "Interactive demo").
+# kind: the label shown next to it. One of:
+#   demo        -> "Interactive demo" (apps you can play with)
+#   read-more   -> "Read more" (written explainers; the default if kind is left out)
+#   r-tutorial  -> "R tutorial" (walk-throughs of doing it in R)
 
 - title: The Central Limit Theorem
   unit: unit-1
   topic: Sampling distributions
   url: /CLT/
-  kind: Interactive demo
+  kind: demo
 
 - title: So, Like, What Is A T-Distribution, Anyway?
   unit: unit-2
   topic: T-Tests
   folder: t-distributions
+  kind: read-more
   code: T-Distribution/TDist.Rmd
 
 - title: So, Like, What Is An R-Distribution, Anyway?
   unit: unit-3
   topic: Correlation and Regression
   folder: r-distributions
+  kind: read-more
   code: R-Distribution/RDist.Rmd
 
 - title: Multiple Comparisons, Post-Hoc Tests, and Type I Errors
   unit: unit-3
   topic: Analyses of Variance (ANOVAs)
   folder: posthoc
+  kind: read-more
   code: Posthoc/MultipleComparisons.Rmd
 
 - title: So Many Inferential Tests (Or Are There?)
   unit: bonus
   topic: The General Linear Model
   folder: glm
+  kind: read-more

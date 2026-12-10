@@ -1,12 +1,17 @@
 {
   "name": "Psychology 2830A",
   "url": "https://svanhedger.github.io/2830A",
-  "description": "Course page for Psychology 2830A: Research in Psychology, Huron University College. R tutorials and practice problems.",
+  "description": "Course page for Psychology 2830A: Research in Psychology, Huron University College. Tutorials and practice problems.",
   "textbook": {
     "title": "Introduction to Statistics in the Psychological Sciences",
     "url": "https://umsystem.pressbooks.pub/isps/"
   },
   "code_url": "https://github.com/svanhedger/2830A/tree/main/content/tutorials/resources",
+  "kinds": {
+    "demo": "Interactive demo",
+    "read-more": "Read more",
+    "r-tutorial": "R tutorial"
+  },
   "nav": [
     {"text": "Home", "url": "/"},
     {"text": "Tutorials", "url": "/tutorials/"},

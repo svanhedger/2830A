@@ -219,3 +219,11 @@ a.item-title:hover{text-decoration:underline;color:var(--red-dark)}
 .empty{color:var(--muted);font-style:italic;margin:0}
 @media (max-width:640px){.items li{grid-template-columns:1fr}.item-links,.items .topic ~ .item-links{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:.5rem}}
 section.block:has(+ .units){padding-bottom:1rem}
+/* tutorial kind labels */
+.kind{display:inline-block;padding:.3rem .8rem;border-radius:999px;font:700 .74rem/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.kind-demo{background:var(--red);color:#fff}
+.kind-read-more{background:var(--blush);color:var(--red-dark)}
+.kind-r-tutorial{background:var(--navy);color:#fff}
+.kind{text-decoration:none;transition:transform .15s,box-shadow .15s}
+.kind:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(12,2,73,.5)}
+.kind-demo:hover,.kind-r-tutorial:hover{color:#fff}.kind-read-more:hover{color:var(--red-dark)}

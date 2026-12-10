@@ -42,6 +42,7 @@ export default function (eleventyConfig) {
     const units = data("units.yml").map((u) => u.id);
     for (const t of data("tutorials.yml")) {
       if (!units.includes(t.unit)) throw new Error(`tutorials.yml: "${t.title}" has unknown unit "${t.unit}"`);
+      if (t.kind && !["demo", "read-more", "r-tutorial"].includes(t.kind)) throw new Error(`tutorials.yml: "${t.title}" has kind "${t.kind}"; use demo, read-more or r-tutorial`);
       if (t.folder && !fs.existsSync(`content/tutorials/${t.folder}/index.html`)) throw new Error(`tutorials.yml: content/tutorials/${t.folder}/index.html not found`);
       if (t.code && !fs.existsSync(`content/tutorials/resources/${t.code}`)) throw new Error(`tutorials.yml: code file content/tutorials/resources/${t.code} not found`);
     }

@@ -31,10 +31,11 @@ fig: {src: /img/anova2.png, alt: "Pencil sketch of a winding road through the de
    {%- for t in items %}
     <li>
      {%- if t.topic %}<span class="topic">{{ t.topic }}</span>{% endif %}
-     <a class="item-title" href="{{ t.url or ('/tutorials/' + t.folder + '/') }}">{{ t.title }}</a>
+     {%- set href = t.url or ('/tutorials/' + t.folder + '/') %}
+     <a class="item-title" href="{{ href }}">{{ t.title }}</a>
      <span class="item-links">
-      {%- if t.kind %}<span class="tag">{{ t.kind }}</span>{% endif %}
-      {%- if t.code %}<a class="chip" href="https://github.com/svanhedger/2830A/blob/main/content/tutorials/resources/{{ t.code }}" aria-label="R Markdown code for {{ t.title }}">R code</a>{% endif %}
+      {%- set kind = t.kind or "read-more" %}<a class="kind kind-{{ kind }}" href="{{ href }}" aria-label="{{ site.kinds[kind] }}: {{ t.title }}">{{ site.kinds[kind] }}</a>
+      {%- if t.code %}<a class="chip" href="https://github.com/svanhedger/2830A/blob/main/content/tutorials/resources/{{ t.code }}" aria-label="R Markdown code for {{ t.title }}">Code</a>{% endif %}
      </span>
     </li>
    {%- endfor %}
