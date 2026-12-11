@@ -28,9 +28,9 @@
 
     Rather than collect observations from all 100,000 individuals, what if you calculated the mean from a much smaller random sample (*n* = 30)? How well would these observations align with the population parameters, especially if you repeated this sampling process a bunch of times? Taking a random sample, calculating and recording a statistic (e.g., the mean), and then repeating that process a bunch of times is what we are talking about when we refer to a *sampling distribution*.
   how: |
-    Press the button below to generate a random sample (*n* = 30). Just to be clear, what this means is that every time you press the button, you are taking a new random sample of 30 individuals from the larger population (100,000). Press the button as many times as you wish to see the sampling distribution emerge. For the clearest results, it's best to click the button at least 100 times (it'll be good practice for when you want to play Cookie Clicker). Assuming you click the button 100 times, this means that you would be generating a sampling distribution based on 3,000 observations (*n* = 30 per sample * 100 samples). Surely, this is not enough information to make a guess about the population parameters, right?  RIGHT?? 
+    Press the button below to generate a random sample (*n* = 30). Just to be clear, what this means is that every time you press the button, you are taking a new random sample of 30 individuals from the larger population (100,000). Press the button as many times as you wish to see the sampling distribution emerge. For the clearest results, it's best to click the button at least 100 times (it'll be good practice for when you want to play the delightful throwback game, *Cookie Clicker*). Assuming you click the button 100 times, this means that you would be generating a sampling distribution based on 3,000 observations (*n* = 30 per sample * 100 samples). Surely, that cannot be not enough information to make a guess about the population parameters, right?  RIGHT?? 
     
-    <span style="color: red;">(Spoiler: It is. And don't call me Shirley.)</span>
+    "<span style='color: blue;'>(Spoiler: It is enough information. And don't call me Shirley.)</span>""
   height: 640
   reveal:
     button: Reveal the Distribution!
