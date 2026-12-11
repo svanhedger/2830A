@@ -14,7 +14,7 @@ function(input, output, session) {
     current_count <- clickCounter()
     clickCounter(current_count + 1)
 
-    cursample <- sample(uniform_dist, 30)
+    cursample <- sample(uniform_dist, 40)
     cursample_mean <- mean(cursample)
 
     my_vector(c(my_vector(), cursample_mean))
