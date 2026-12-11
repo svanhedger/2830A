@@ -5,7 +5,7 @@
 library(shiny)
 
 fluidPage(
-  actionButton(inputId = "myButton", label = "Generate a random sample (n = 30)"),
+  actionButton(inputId = "myButton", label = "Generate a random sample (n = 40)"),
   div(class = "app-stats",
     textOutput("randomSample"),
     textOutput("clickCounter"),
