@@ -58,13 +58,13 @@
   kicker: Interactive demo · Central limit theorem
   subtitle: Psychology 2830A
   intro: |
-    The central limit theorem makes a bold promise: no matter what shape the population has, the sampling distribution of the mean will be (approximately) normal, it will be centred on the population mean (μ), and its standard deviation (the *standard error*) will be σ / √*n*.
+    The central limit theorem makes a bold assertion: no matter the shape of a population distribution, the sampling distribution of the mean will be (approximately) normal, it will be centered on the population mean (μ), and its standard deviation (the *standard error*) will be σ / √*n*.
 
-    Bold promises deserve testing. In this demo you pick the population, from tidy (normal) to lopsided (skewed) to downright weird (bimodal, or anything you care to draw yourself). Every population runs from 0 to 20, the kind of range you might get from, say, mean scores on a questionnaire.
+    Bold assertions deserve testing, which you can do from the comfort of your very own home! (Or library, or bus station, or wherever you might find yourself in this moment.) In this demo, you will select a population distribution, from normal (bell-shaped) to lopsided (skewed) to downright weird (e.g., anything you care to draw yourself). Every population runs from 0 to 20, the kind of range you might get from, say, mean scores on a questionnaire (let's just assume it's one that assesses your attitudes towards cute and cuddly kittens).
   how: |
-    1. **Pick a population** from the menu. Choose *Draw your own* to sketch one: click and drag on the drawing pad, and let go when you're done (the *Smooth* button tidies up shaky lines).
+    1. **Pick a population distribution** from the menu. Choose *Draw your own* to sketch one: click and drag on the drawing pad, and let go when you're done (the *Smooth* button tidies up shaky lines).
     2. **Set the sample size** (*n*), the number of observations in each sample.
     3. **Take samples.** Each button takes that many random samples of size *n*, works out the mean of each one, and plots those means. *All three at once* shows 10, 100 and 10,000 samples one above the other.
 
-    Watch what happens as the number of samples grows: the histogram gets smoother and more bell-shaped, and the numbers in the table creep toward the values in *What should we expect?* Then try a tiny sample size (*n* = 1 or 2) with a skewed population, and see what the central limit theorem needs in order to work its magic.
+    Watch what happens as the number of samples grows: the histogram gets smoother and (usually) more normal (bell-shaped), and the numbers in the table creep toward the predicted values (which are provided in the <span style='color:navy'>What should we expect?</span> box). At this point, you might be wondering why I hedged my earlier statement that the sampling distribution *usually* becomes more normally distributed. Well, find out for yourself! This is an interactive demo, after all. Why don't you try generating a sampling distribution from a really tiny sample size (*n* = 1 or 2) with a skewed population. This can give you a better sense of what the central limit theorem needs in order to work its magic.
   height: 900

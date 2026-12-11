@@ -100,8 +100,8 @@ function(input, output, session) {
     se <- p$sigma / sqrt(input$n)
     tagList(
       tags$p(tags$strong("What should we expect?")),
-      tags$p(HTML(paste0("This population has a mean of <strong>μ = ", f2(p$mu),
-                         "</strong> and a standard deviation of <strong>σ = ", f2(p$sigma), "</strong>."))),
+      tags$p(HTML(paste0(" This population has a mean of:\n <strong>μ = ", f2(p$mu),
+                         "</strong>\n and a standard deviation of:\n <strong>σ = ", f2(p$sigma), "</strong>."))),
       tags$ul(
         tags$li(HTML(paste0("The mean of the sampling distribution should equal the population mean. ",
                             "So the expected mean of your sample means is <strong>", f2(p$mu), "</strong>."))),
