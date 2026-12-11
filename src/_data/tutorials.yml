@@ -21,6 +21,12 @@
   url: /CLT/
   kind: demo
 
+- title: Sampling Distributions From Any Shape
+  unit: unit-1
+  topic: Sampling distributions
+  url: /Sampling/
+  kind: demo
+
 - title: So, Like, What Is A T-Distribution, Anyway?
   unit: unit-2
   topic: T-Tests

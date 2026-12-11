@@ -4,6 +4,10 @@
 # /2830A/<Name>/ (built by Eleventy from src/_data/apps.yml). The apps run R in the visitor's browser
 # (webR), so no Shiny server is needed.
 # Run after Eleventy has built _site/:  Rscript scripts/export-apps.R
+# (scripts/preview.R calls it with another folder: Rscript scripts/export-apps.R _preview)
+
+out <- commandArgs(trailingOnly = TRUE)[1]
+if (is.na(out)) out <- "_site"
 
 apps <- list.dirs("apps", recursive = FALSE)
 apps <- apps[file.exists(file.path(apps, "app.R")) |
@@ -14,6 +18,6 @@ if (length(apps) == 0) {
 }
 for (app in apps) {
   name <- basename(app)
-  message("Exporting ", app, " -> _site/apps/", name, "/")
-  shinylive::export(app, "_site", subdir = file.path("apps", name), quiet = TRUE)
+  message("Exporting ", app, " -> ", out, "/apps/", name, "/")
+  shinylive::export(app, out, subdir = file.path("apps", name), quiet = TRUE)
 }

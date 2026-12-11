@@ -28,5 +28,15 @@ The build stops with a message if a folder in `apps/` has no `apps.yml` entry, o
   a package isn't available.
 - The first visit downloads R into the browser, which takes a few seconds. Later visits
   use the cached copy.
-- To try an app locally, run it in RStudio as usual (without the page text), or
-  `shinylive::export("apps/Power", "site")` then `httpuv::runStaticServer("site")`.
+- An app can bring its own JavaScript or CSS: put the file in the app folder and load it
+  in `ui.R` with `includeScript("file.js")` / `includeCSS("file.css")` (see `apps/Sampling/`).
+
+## Trying an app on your own computer before pushing
+
+Open the 2830A folder in RStudio (Session > Set Working Directory > Choose Directory...).
+
+- **Just the app** (quickest, regular Shiny): `shiny::runApp("apps/Sampling")`
+- **The whole page, as it will look online** (Shinylive, page text included):
+  `source("scripts/preview.R")`. It needs Node.js (nodejs.org) and, once,
+  `install.packages(c("shinylive", "httpuv"))`. A browser tab opens at
+  `http://127.0.0.1:8000/`; press Esc in the Console to stop it.
