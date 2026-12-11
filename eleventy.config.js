@@ -2,7 +2,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import { load as yamlLoad } from "js-yaml";
 import markdownIt from "markdown-it";
 
-const md = markdownIt({ html: false, typographer: true });
+const md = markdownIt({ html: true, typographer: true });
 import fs from "node:fs";
 import path from "node:path";
 
