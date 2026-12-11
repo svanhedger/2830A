@@ -24,7 +24,7 @@
   intro: |
     You are a super cool researcher who is interested in measuring how many times Canadians who own more than five cats say 'fishsticks' in a 24-hour period. 
 
-    Unfortunately, this research - despite being *mega* interesting to you - doesn't exactly attract a ton of grant money. Thus, collecting observations from the entire population of interest (Canadians who own more than five cats; *N* = 100,000), is simply not possible. (Actually, come to think of it, even if you had all the money in the world, collecting observations from all 100,000 individuals would still likely not be feasible. Multi-cat owners can be a reclusive bunch, you know.) However, do not despair! You can still answer your research question with a **much** smaller sample, thanks to a little help from our friend, the central limit theorem.
+    Unfortunately, this research - despite being *mega* interesting to you - doesn't exactly attract a ton of grant money. Thus, collecting observations from the entire population of interest (Canadians who own more than five cats; *N* = 100,000), is simply not possible. (Actually, come to think of it, even if you had all the money in the world, collecting observations from all 100,000 individuals would still likely not be feasible. Multi-cat owners can be a reclusive bunch, you know.) However, do not despair! You can still answer your research question with a *much* smaller sample, thanks to a little help from our friend, the central limit theorem.
 
     Rather than collect observations from all 100,000 individuals, what if you calculated the mean from a much smaller random sample (*n* = 30)? How well would these observations align with the population mean, especially if you repeated this sampling process a bunch of times? Taking a random sample, calculating and recording a statistic (e.g., the mean), and then repeating that process a bunch of times (theoretically, an infinite number of times) is what we are talking about when we refer to a *sampling distribution*.
 
@@ -32,7 +32,7 @@
   how: |
     Press the button below to generate a random sample (*n* = 30). Just to be clear, what this means is that every time you press the button, you are taking a new random sample of 30 individuals from the full population (*N* = 100,000). Press the button as many times as you wish to see the sampling distribution emerge. For the clearest results, it's best to click the button at least 100 times (it'll be good practice for when you want to play the delightful throwback game, *Cookie Clicker*). Assuming you click the button 100 times, this means that you would be generating a sampling distribution based on 3,000 observations (*n* = 30 per sample * 100 samples). Surely, that cannot be not enough information to make a guess about the population parameters, right?  RIGHT?? 
     
-    "<span style='color: blue'>(Spoiler: It **is** enough information. And don't call me Shirley.)</span>"
+    <span style='color: blue'>(Spoiler: It is enough information. And don't call me Shirley.)</span>
   height: 640
   reveal:
     button: Reveal the Distribution!
