@@ -29,6 +29,7 @@ The sections on both pages come from `src/_data/units.yml`, which follows the un
 - `src/` holds the page templates (`index.njk`, `tutorials/`, `practice/`) and the stylesheet.
 - `content/` is copied to the site as-is: the knitted tutorials, practice files and images.
 - `apps/` holds the Shiny apps; `scripts/export-apps.R` turns them into Shinylive pages during the build.
-- `make_preview.py` builds `preview/`, a copy you can open straight from disk.
+- `make_preview.py` builds `preview/`, a copy you can open straight from disk (without the Shiny apps).
+- `scripts/preview.R` builds the whole site, Shiny apps included, and serves it at `http://127.0.0.1:8000/` (run it from RStudio with `source("scripts/preview.R")`; see `apps/README.md`).
 
 The build stops with a clear message if a data file points to a tutorial folder, code file or practice file that doesn't exist.

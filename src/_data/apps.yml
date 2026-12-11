@@ -52,3 +52,19 @@
       **The shape doesn't matter.** The sampling distribution approaches a normal distribution, regardless of the shape of the population distribution. In this example the population is uniform (flat), but clearly this did not matter: your histogram of sample means should still look roughly bell-shaped, especially if you really got into clicking that button.
 
       **The standard error.** The standard deviation of the sampling distribution (the standard error) is the population standard deviation divided by the square root of the sample size. With a population standard deviation of 17.33 and samples of 40, we'd expect a standard error of about 17.33 / √40 ≈ 2.74. The more times you clicked the "Generate a random sample" button, the closer your standard error should be to this value.
+
+- name: Sampling
+  title: Sampling Distributions From Any Shape
+  kicker: Interactive demo · Central limit theorem
+  subtitle: Psychology 2830A
+  intro: |
+    The central limit theorem makes a bold promise: no matter what shape the population has, the sampling distribution of the mean will be (approximately) normal, it will be centred on the population mean (μ), and its standard deviation (the *standard error*) will be σ / √*n*.
+
+    Bold promises deserve testing. In this demo you pick the population, from tidy (normal) to lopsided (skewed) to downright weird (bimodal, or anything you care to draw yourself). Every population runs from 0 to 20, the kind of range you might get from, say, mean scores on a questionnaire.
+  how: |
+    1. **Pick a population** from the menu. Choose *Draw your own* to sketch one: click and drag on the drawing pad, and let go when you're done (the *Smooth* button tidies up shaky lines).
+    2. **Set the sample size** (*n*), the number of observations in each sample.
+    3. **Take samples.** Each button takes that many random samples of size *n*, works out the mean of each one, and plots those means. *All three at once* shows 10, 100 and 10,000 samples one above the other.
+
+    Watch what happens as the number of samples grows: the histogram gets smoother and more bell-shaped, and the numbers in the table creep toward the values in *What should we expect?* Then try a tiny sample size (*n* = 1 or 2) with a skewed population, and see what the central limit theorem needs in order to work its magic.
+  height: 900
