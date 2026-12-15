@@ -20,6 +20,14 @@ visitor's browser, so no Shiny server (or Posit account) is needed.
 
 The build stops with a message if a folder in `apps/` has no `apps.yml` entry, or the other way round.
 
+### Several apps on one page
+
+A page can hold more than one app, each with its own heading and text (see the
+`Skittles` entry in `apps.yml`, which shows `apps/SkittlesPack/` and `apps/SkittlesBowl/`).
+Instead of `height` and `reveal`, give the entry a list of `parts`; each part has
+`app` (the folder), `heading`, `text`, `height`, an optional `reveal`, and optional
+`after` text shown under the app. The second and later apps load as the reader scrolls to them.
+
 ## Things to know
 
 - The folder name becomes part of the web address, so keep it short and without spaces.

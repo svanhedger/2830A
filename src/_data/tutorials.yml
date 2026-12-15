@@ -15,6 +15,12 @@
 #   read-more   -> "Read more" (written explainers; the default if kind is left out)
 #   r-tutorial  -> "R tutorial" (walk-throughs of doing it in R)
 
+- title: Random Sampling, Biased Sampling, and Skittles
+  unit: unit-1
+  topic: Sampling
+  url: /Skittles/
+  kind: demo
+
 - title: The Central Limit Theorem
   unit: unit-1
   topic: Sampling distributions

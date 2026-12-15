@@ -56,10 +56,11 @@ export default function (eleventyConfig) {
       for (const f of [p.file, p.answers].filter(Boolean))
         if (!fs.existsSync(`content/practice/${f}`)) throw new Error(`practice.yml: content/practice/${f} not found`);
     }
-    const appEntries = data("apps.yml").map((a) => a.name);
+    // An entry is one app (folder apps/<name>/), or a page with several apps listed under "parts".
+    const appEntries = data("apps.yml").flatMap((a) => (a.parts ? a.parts.map((p) => p.app) : [a.name]));
     const appDirs = fs.existsSync("apps") ? fs.readdirSync("apps").filter((d) => fs.statSync(`apps/${d}`).isDirectory()) : [];
-    for (const d of appDirs) if (!appEntries.includes(d)) throw new Error(`apps/${d} has no entry in src/_data/apps.yml`);
-    for (const a of appEntries) if (!appDirs.includes(a)) throw new Error(`apps.yml: "${a}" has no folder apps/${a}/`);
+    for (const d of appDirs) if (!appEntries.includes(d)) throw new Error(`apps/${d} is not used in src/_data/apps.yml (as a name, or as an app under parts)`);
+    for (const a of appEntries) if (!appDirs.includes(a)) throw new Error(`apps.yml: app "${a}" has no folder apps/${a}/`);
     const tdir = path.join(out, "tutorials");
     for (const d of fs.readdirSync(tdir)) {
       const f = path.join(tdir, d, "index.html");
