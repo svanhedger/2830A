@@ -94,7 +94,7 @@
       text: |
         Now imagine a big bowl of Skittles on the snack table at a party. The bowl was filled from regular bags, so it started out with 20% of each colour. You walk up and scoop some off the top: 10, 40, 200, or 1,000 Skittles.
 
-        Take several scoops of each size, and keep an eye on the "Average % green" column.
+        Take several scoops of each size, and keep an eye on the values in the table below the scoop.
       height: 820
       reveal:
         button: Why would this be the case?

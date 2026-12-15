@@ -13,7 +13,7 @@ SETTINGS <- list(
   labels = c("Fun size pack (n = 10)", "Regular pack (n = 40)",
              "Party pack (n = 200)", "Bulk pack (n = 1,000)"),
   prompt = "Open a pack:",
-  taken  = "Packs opened",                           # tally column heading
+  taken  = "Packs",                           # tally column heading
   pop_title = "All Skittles (the population)",
   # Chance that each Skittle in the sample is each colour, for each sample size.
   # Random sampling: always the population proportions, 20% each.
@@ -41,6 +41,10 @@ ui <- fluidPage(
     .candy-title{font-weight:700;color:#0c0249;margin:18px 0 4px;font-size:17px}
     .shiny-table,.shiny-table th,.shiny-table td{font-size:15px!important}
     .shiny-table{width:100%}
+    .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+    #tally{overflow-x:auto}
+    #tally th{white-space:nowrap}
+    @media (max-width:600px){.shiny-table th,.shiny-table td{font-size:13px!important;padding:4px 5px!important}.dot{width:9px;height:9px;margin-right:3px}}
     .tally-note{font-size:14px;color:#5f5a6a;margin:2px 0 8px}
     .btn.clear-btn{background:#fff!important;color:#0c0249!important;border:2px solid #0c0249!important;box-shadow:none!important;padding:4px 14px!important;font-size:14px!important}
   ")),
@@ -60,20 +64,22 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   current <- reactiveVal(NULL)   # the most recent sample: n and the colour of each Skittle
-  history <- reactiveVal(data.frame(n = numeric(), green = numeric(), miss = numeric()))
+  empty_history <- function() data.frame(n = numeric(), red = numeric(), purple = numeric(),
+                                         orange = numeric(), yellow = numeric(), green = numeric())
+  history <- reactiveVal(empty_history())   # one row per sample: n and the % of each colour
 
   take <- function(n) {
     p <- SETTINGS$probs[[as.character(n)]]
     x <- factor(sample(names(COLOURS), n, replace = TRUE, prob = p), levels = names(COLOURS))
     pct <- 100 * as.vector(table(x)) / n
     current(list(n = n, x = x))
-    history(rbind(history(), data.frame(n = n, green = pct[5], miss = max(abs(pct - POP)))))
+    history(rbind(history(), data.frame(n = n, as.list(setNames(pct, names(COLOURS))))))
   }
   lapply(seq_along(SETTINGS$sizes), function(i)
     observeEvent(input[[paste0("take", i)]], take(SETTINGS$sizes[i])))
   observeEvent(input$clear, {
     current(NULL)
-    history(data.frame(n = numeric(), green = numeric(), miss = numeric()))
+    history(empty_history())
   })
 
   narrow <- reactive({
@@ -141,24 +147,25 @@ server <- function(input, output, session) {
     if (nrow(history()) == 0) return(NULL)
     p(class = "candy-title", paste0("All your ", SETTINGS$things, " so far"))
   })
+  # Average % of each colour, for each sample size. Column headings get a coloured dot.
   output$tally <- renderTable({
     h <- history()
     req(nrow(h) > 0)
     rows <- lapply(SETTINGS$sizes[SETTINGS$sizes %in% h$n], function(n) {
-      s <- h[h$n == n, ]
-      data.frame(a = fmt(n), b = nrow(s), c = sprintf("%.1f%%", mean(s$green)),
-                 d = sprintf("%.1f", mean(s$miss)))
+      s <- h[h$n == n, , drop = FALSE]
+      cbind(data.frame(a = fmt(n), b = nrow(s)),
+            as.data.frame(as.list(setNames(sprintf("%.1f%%", colMeans(s[names(COLOURS)])), names(COLOURS)))))
     })
     out <- do.call(rbind, rows)
-    names(out) <- c(paste0("Skittles per ", SETTINGS$thing), SETTINGS$taken,
-                    "Average % green", "How far off, on average*")
+    names(out) <- c("Size (n)", SETTINGS$taken,
+                    paste0("<span class='dot' style='background:", COLOURS, "'></span>",
+                           tools::toTitleCase(names(COLOURS))))
     out
-  }, striped = TRUE, align = "lrrr")
+  }, striped = TRUE, align = "lrrrrrr", sanitize.text.function = function(x) x)
   output$tally_note <- renderUI({
     if (nrow(history()) == 0) return(NULL)
-    p(class = "tally-note", paste0("* For each ", SETTINGS$thing, ", how far the colour furthest from 20% was from 20% ",
-                                   "(in percentage points), averaged over all your ", SETTINGS$things, " of that size. ",
-                                   "0 would mean a perfect match with the population."))
+    p(class = "tally-note", paste0("Average % of each colour, over all your ", SETTINGS$things,
+                                   " of that size. The population has 20% of each colour."))
   })
 }
 
