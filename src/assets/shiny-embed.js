@@ -2,12 +2,12 @@
 // The exported app page holds a second frame with the running Shiny app; both are on
 // this site, so the page can reach into them.
 (function () {
-  var outer = document.querySelector('.app-frame');
-  var loading = document.querySelector('.app-loading');
   var themeLink = document.getElementById('shiny-theme');
   var theme = themeLink && themeLink.href;
-  if (outer) {
-    var styled = new WeakSet();
+  var styled = new WeakSet();
+  // A page can hold several apps; each frame has its own "Loading..." note.
+  document.querySelectorAll('.app-frame').forEach(function (outer) {
+    var loading = outer.parentNode.querySelector('.app-loading');
     var tick = function () {
       try {
         var doc = outer.contentDocument;
@@ -32,7 +32,7 @@
       } catch (e) { /* frame not ready yet */ }
     };
     setInterval(tick, 400);
-  }
+  });
   document.querySelectorAll('.reveal-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       var body = document.getElementById(b.getAttribute('aria-controls'));

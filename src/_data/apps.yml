@@ -68,3 +68,40 @@
 
     Watch what happens as the number of samples grows: the histogram gets smoother and (usually) more normal (bell-shaped), and the numbers in the table creep toward the predicted values (which are provided in the <span style='color:navy'>What should we expect?</span> box). At this point, you might be wondering why I hedged my earlier statement that the sampling distribution *usually* becomes more normally distributed. Well, find out for yourself! This is an interactive demo, after all. Why don't you try generating a sampling distribution from a really tiny sample size (*n* = 1 or 2) with a skewed population. This can give you a better sense of what the central limit theorem needs in order to work its magic.
   height: 900
+
+# A page with two apps: list them under "parts" (each part has its own
+# heading, text, app folder, height and optional reveal).
+- name: Skittles
+  title: Random Sampling, Biased Sampling, and Skittles
+  kicker: Interactive demo · Sampling
+  subtitle: Psychology 2830A
+  intro: |
+    Whenever we study a sample, we're hoping it looks like the population we actually care about. This demo uses everyone's favourite research tool, Skittles, to show two things that decide whether that hope comes true: **how many** observations we collect (the sample size, *n*), and **how** we collect them (random or biased sampling).
+
+    There are five standard Skittle colours: red, purple, orange, yellow, and green. For this demo, we'll assume every colour is equally likely, so the population is a uniform distribution: 20% of each colour.
+  parts:
+    - app: SkittlesPack
+      heading: "Part 1: Random sampling (opening packs)"
+      text: |
+        Every pack of Skittles is a random sample from the population of all Skittles. Pick a pack size to open one: a *fun size* pack (*n* = 10), a *regular* pack (*n* = 40), a *party* pack (*n* = 200), or a *bulk* pack (*n* = 1,000). Open several of each.
+
+        Notice how the small packs can be wildly off (a fun size pack with no purple at all, or three times the green it "should" have), even though every pack is a perfectly random sample. As the packs get bigger, the colours settle down close to 20% each.
+      after: |
+        **The takeaway:** random sampling means there are no *systematic* differences between the sample and the population. It doesn't guarantee there are no differences due to chance, but those chance differences shrink as *n* gets bigger.
+      height: 820
+    - app: SkittlesBowl
+      heading: "Part 2: Biased sampling (the party bowl)"
+      text: |
+        Now imagine a big bowl of Skittles on the snack table at a party. The bowl was filled from regular bags, so it started out with 20% of each colour. You walk up and scoop some off the top: 10, 40, 200, or 1,000 Skittles.
+
+        Take several scoops of each size, and keep an eye on the "Average % green" column.
+      height: 820
+      reveal:
+        button: Why would this be the case?
+        heading: What's going on in the bowl?
+        text: |
+          The people at the party are actually *eating* the Skittles. If they picked them at random, that would be fine, but it turns out that everyone is really dissatisfied with the new "green apple" flavour, so they've been avoiding the green ones. The Skittles left near the top of the bowl are therefore extra green.
+
+          And because you're scooping from the **top** of the bowl, the bias is strongest when you take only a few. With 1,000 Skittles, you have to dig deep into the bowl, where people haven't had the same chance to pick out the other colours. But even then, the bias is still there: your scoop has more green than the bowl started with.
+
+          **Bigger samples don't fix biased sampling.** National polls about political attitudes often ask only about 1,000 people. That might seem small for capturing the attitudes of millions, but if the pollsters do a good job of sampling randomly, 1,000 is plenty (remember Part 1). If the sampling is biased, though, it doesn't really matter whether you ask 10 people or 100,000: the sample is not likely to reflect the population.

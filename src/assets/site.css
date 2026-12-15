@@ -244,3 +244,9 @@ section.block:has(+ .units){padding-bottom:1rem}
 .stats dt{font:600 .85rem/1.4 var(--sans);color:var(--red-dark)}
 .stats dd{margin:.2rem 0 0;font:700 1.6rem/1.2 var(--serif);color:var(--navy)}
 .reveal .prose strong{color:var(--navy)}
+/* Pages with several apps (apps.yml "parts") */
+.app-part+.app-part{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.app-page h2.part-heading{font-size:1.6rem;margin:0 0 .8rem}
+.part-after{margin-top:1.5rem}
+.closing{margin-top:3rem}
+.reveal-plain{max-width:46rem}

@@ -8,6 +8,37 @@ permalink: "/{{ app.name }}/"
 eleventyComputed:
   title: "{{ app.title }}"
 ---
+{#- One app: its frame, then its optional reveal section. -#}
+{%- macro appBlock(folder, title, height, reveal, lazy) %}
+  <div class="app-shell">
+   <p class="app-loading" aria-live="polite">Loading the demo… The first visit takes a few seconds while R starts up in your browser.</p>
+   <iframe class="app-frame" src="/apps/{{ folder }}/" title="{{ title }} (interactive demo)" style="height:{{ height or 640 }}px" loading="{{ 'lazy' if lazy else 'eager' }}"></iframe>
+  </div>
+
+  {%- if reveal %}
+  <div class="reveal">
+   <button class="btn reveal-btn" type="button" aria-expanded="false" aria-controls="reveal-{{ folder }}">{{ reveal.button }}</button>
+   <div class="reveal-body" id="reveal-{{ folder }}" hidden>
+    {%- if reveal.heading %}<h2>{{ reveal.heading }}</h2>{% endif %}
+    <div class="{{ 'reveal-grid' if reveal.image else 'reveal-plain' }}">
+     {%- if reveal.image %}
+     <figure class="sketch"><img src="{{ reveal.image }}" alt="{{ reveal.alt }}"></figure>
+     {%- endif %}
+     <div>
+      {%- if reveal.stats %}
+      <dl class="stats">
+      {%- for s in reveal.stats %}
+       <div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+      {%- endfor %}
+      </dl>
+      {%- endif %}
+      {%- if reveal.text %}<div class="prose">{{ reveal.text | md | safe }}</div>{% endif %}
+     </div>
+    </div>
+   </div>
+  </div>
+  {%- endif %}
+{%- endmacro %}
 <section class="page-head">
  <div class="wrap">
   <span class="kicker">{{ app.kicker or "Interactive demo" }}</span>
@@ -24,34 +55,20 @@ eleventyComputed:
   <div class="prose">{{ app.how | md | safe }}</div>
   {%- endif %}
 
-  <div class="app-shell">
-   <p class="app-loading" aria-live="polite">Loading the demo… The first visit takes a few seconds while R starts up in your browser.</p>
-   <iframe class="app-frame" src="/apps/{{ app.name }}/" title="{{ app.title }} (interactive demo)" style="height:{{ app.height or 640 }}px" loading="eager"></iframe>
+  {%- if app.parts %}
+  {%- for part in app.parts %}
+  <div class="app-part">
+   {%- if part.heading %}<h2 class="part-heading">{{ part.heading }}</h2>{% endif %}
+   {%- if part.text %}<div class="prose">{{ part.text | md | safe }}</div>{% endif %}
+   {{ appBlock(part.app, part.heading or app.title, part.height, part.reveal, not loop.first) }}
+   {%- if part.after %}<div class="prose part-after">{{ part.after | md | safe }}</div>{% endif %}
   </div>
-
-  {%- if app.reveal %}
-  <div class="reveal">
-   <button class="btn reveal-btn" type="button" aria-expanded="false" aria-controls="reveal-{{ app.name }}">{{ app.reveal.button }}</button>
-   <div class="reveal-body" id="reveal-{{ app.name }}" hidden>
-    {%- if app.reveal.heading %}<h2>{{ app.reveal.heading }}</h2>{% endif %}
-    <div class="reveal-grid">
-     {%- if app.reveal.image %}
-     <figure class="sketch"><img src="{{ app.reveal.image }}" alt="{{ app.reveal.alt }}"></figure>
-     {%- endif %}
-     <div>
-      {%- if app.reveal.stats %}
-      <dl class="stats">
-      {%- for s in app.reveal.stats %}
-       <div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
-      {%- endfor %}
-      </dl>
-      {%- endif %}
-      {%- if app.reveal.text %}<div class="prose">{{ app.reveal.text | md | safe }}</div>{% endif %}
-     </div>
-    </div>
-   </div>
-  </div>
+  {%- endfor %}
+  {%- else %}
+  {{ appBlock(app.name, app.title, app.height, app.reveal, false) }}
   {%- endif %}
+
+  {%- if app.closing %}<div class="prose closing">{{ app.closing | md | safe }}</div>{% endif %}
  </div>
 </section>
 <link rel="prefetch" href="/assets/shiny-theme.css" id="shiny-theme" as="style">
