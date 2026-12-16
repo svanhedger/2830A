@@ -1,0 +1,69 @@
+# The nine ways of assigning students to conditions, in the order they're listed.
+# For each: id (used in app.R), label (the choice students see), verdict (shown as
+# a badge), tier (good, meh or bad: sets the badge color), and text (the reveal,
+# in Markdown: *italics*, **bold**, blank line = new paragraph).
+
+- id: seat
+  label: Front half of the class gets tutoring; back half is the control group
+  verdict: Bad
+  tier: bad
+  text: |
+    **This is a very bad way to assign people.** Where students choose to sit isn't random: students who sit near the front tend to be more engaged, and many of them would have done well in the course anyway. Assigning by seat puts more of these students in the tutoring group, so the tutoring looks more effective than it really is. Condition is *confounded* with baseline performance.
+
+- id: volunteer
+  label: Ask for volunteers for the tutoring sessions (it's an extra time commitment)
+  verdict: Bad
+  tier: bad
+  text: |
+    **This is also a very bad way to assign people.** The students who volunteer for an extra weekly session are probably more motivated and conscientious, and they would likely earn higher grades even without tutoring. Look at the balance check: the tutoring group started out ahead. Again, condition is confounded with baseline performance, and the tutoring gets the credit.
+
+- id: cats
+  label: Students who like cats get tutoring
+  verdict: Not good
+  tier: bad
+  text: |
+    **Still not good.** Liking cats probably has little to do with how well someone does in statistics, so the groups may start out fairly similar. But the tutoring happens at a cat café, so liking cats could change how well the tutoring *works*: cat lovers might simply be in a better mood during the sessions. With every cat lover in the tutoring group, the study can't tell a tutoring effect apart from a "happy to be around cats" effect, and it overestimates what tutoring would do for the class as a whole.
+
+- id: mindset
+  label: Students with a growth mindset get tutoring
+  verdict: Not good
+  tier: bad
+  text: |
+    **Still not good.** Students with a growth mindset believe they can improve with effort, so they may work harder in the course regardless of the tutoring. Putting all of them in the tutoring group confounds the tutoring with motivation (an *expectancy* or motivation confound): any improvement could come from their mindset rather than from the sessions.
+
+- id: gender
+  label: "Assign by gender (e.g., women get tutoring, men are the control group)"
+  verdict: Still a confound
+  tier: meh
+  text: |
+    **Better, but still a problem.** There's no strong reason to expect gender to predict grades in this course, so the results may look reasonable. But condition is now perfectly confounded with gender: if the groups differ, we can't tell whether it's because of the tutoring or because of something else that differs by gender (or how each group responds to tutoring). We also can't support a causal claim about tutoring for everyone.
+
+- id: international
+  label: International students get tutoring; domestic students are the control group
+  verdict: Still a confound
+  tier: meh
+  text: |
+    **Better, but still a problem.** As with gender, condition is now confounded with another characteristic. And international and domestic students may differ in ways that do matter for grades (for example, studying in a second language, or a heavier course load), so we can't rule out baseline differences. Notice too that the groups come out very unequal in size, since international students are a smaller part of the class.
+
+- id: coin
+  label: Flip a coin for each student
+  verdict: Good
+  tier: good
+  text: |
+    **This is random assignment, and it's a good choice.** Each student's condition depends only on chance, not on anything about the student. That means seating, motivation, cat preferences, mindset, gender, and even things we never measured (like how much sleep people get) should end up roughly balanced between the groups. Any difference in grades can then be attributed to the tutoring (or to chance, which our statistical tests account for).
+
+    One downside: the group sizes can come out uneven (30 heads and 20 tails is not unusual with 50 students). Researchers often avoid this by randomly assigning until one condition is "full", and then putting everyone else in the other condition (see the last option).
+
+- id: alternate
+  label: "Alternate as students walk in (1st: control, 2nd: tutoring, 3rd: control, ...)"
+  verdict: Good
+  tier: good
+  text: |
+    **This is pseudorandom assignment, and it's usually fine.** It doesn't depend on anything about the students, and it gives equal group sizes. It's slightly weaker than true random assignment, though: the next assignment is predictable (an experimenter could, even unintentionally, influence who walks in next), and arrival order isn't always random (friends often arrive together and would be split up, every time, in the same way).
+
+- id: deck
+  label: Shuffle a deck of cards (half say "tutoring", half say "control") and deal one to each student
+  verdict: Best
+  tier: good
+  text: |
+    **This is random assignment with equal group sizes, and it's the best option here.** Like a coin flip, it depends only on chance, so all of the students' characteristics, measured or not, should balance out between the groups. Unlike a coin flip, it guarantees two groups of exactly the same size. (This is the "assign until one condition is full" idea from the coin flip option, done all at once.)

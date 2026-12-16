@@ -131,3 +131,28 @@
     In real research, we never know the "true" state of the world: we don't know whether the effect we're looking for is real, or how big it is. If we did know these things, we wouldn't need to conduct the research in the first place! What we *can* do is design studies that keep both kinds of errors low. The α level (usually .05) limits our chance of a Type I error (thinking that we have found an effect that isn't there). Power protects us against Type II errors (missing an effect that actually is there).
 
     A well-powered study can't *guarantee* that we won't make a Type II error. As you saw, even a study with 90% power misses the effect about 1 time in 10. Even when you maximize the effect size and the sample size in the above demonstration and it states that there is 100% power, this is rounded up (e.g., perhaps power is 99.99%, meaning there is still a miniscule chance of making a Type II Error even in very favorable conditions). But increasing sample size and/or trying to detect larger sized effects does lower the chances of Type II Errors considerably. This is why researchers often work out, before collecting any data, how many participants they need to reach a target such as 80% power.
+
+- name: Assignment
+  title: Random Assignment to Condition
+  kicker: Interactive demo · Experimental design
+  subtitle: Psychology 2830A
+  intro: |
+    Let's pretend I want to test a new intervention for improving final grades in this course: extra tutoring sessions, once a week after class, at a local cat café. Students in the **experimental group** get the tutoring. Students in the **control group** don't get any extra instruction. The dependent variable is students' final grade in the course.
+
+    The big question is how to decide who goes in which group. That decision can make or break the whole study. In this demo, you'll try nine different ways of assigning a simulated class of 60 students to the two conditions, and see what each one does to the results.
+
+    Behind the scenes, we know something real researchers never know: the **true effect** of the tutoring. On average, it raises final grades by about 5 points (a little more for cat lovers, who enjoy the café). So you can see exactly how far each study's conclusion lands from the truth.
+  how: |
+    1. **Pick a strategy** for assigning students to the tutoring or control group.
+    2. **Predict** whether it's a good way to assign people, before you see the results.
+    3. **See what happened:** where each student sat and which group they ended up in, their final grades, and how far the study's estimate was from the true effect. Then read the verdict, and check the **balance table**, which compares the two groups on everything we know about the students (and one thing we never measured).
+    4. **Run it 100 times** to see whether a strategy just got unlucky once, or misses in the same direction every time.
+
+    Try all nine. Your predictions are tracked at the bottom.
+  height: 1100
+  closing: |
+    ## The takeaway
+
+    Every bad strategy in this demo has the same flaw: something about the students decides which group they end up in. Whenever that "something" is related to the outcome (like motivation or previous grades), or to how well the intervention works (like liking cats), it gets mixed up with the effect of the intervention. This is called a **confound**, and it makes causal claims impossible to support.
+
+    **Random assignment** fixes this. Because chance alone decides who gets the intervention, every characteristic of the students should end up roughly balanced between the groups: the ones we measured, and the ones we never thought of (like hours of sleep). Any single study can still be a little unlucky, but random assignment never favors one group on purpose, and over many studies its estimates center on the truth. This is why random assignment is what lets experiments support claims about cause and effect.
