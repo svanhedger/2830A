@@ -106,7 +106,7 @@ server <- function(input, output, session) {
         text(b[show], values[show] + top * 0.06, labels[show], font = 2, col = NAVY, cex = 0.85)
       }
     }
-    bar(POP, SETTINGS$pop_title, "20% of each colour", NULL)
+    bar(POP, SETTINGS$pop_title, "20% of each color", NULL)
     if (is.null(cur)) {
       bar(rep(0, 5), paste0("Your ", SETTINGS$thing), "nothing yet", NULL)
       text(3, top / 2, paste0("Pick a ", SETTINGS$thing, " above"), col = "grey40")
@@ -119,7 +119,7 @@ server <- function(input, output, session) {
   output$candy_title <- renderUI({
     cur <- current()
     if (is.null(cur)) return(NULL)
-    p(class = "candy-title", paste0("What was in your ", SETTINGS$thing, " (", fmt(cur$n), " Skittles, sorted by colour)"))
+    p(class = "candy-title", paste0("What was in your ", SETTINGS$thing, " (", fmt(cur$n), " Skittles, sorted by color)"))
   })
 
   # Each Skittle as a dot, sorted by colour.
@@ -164,8 +164,8 @@ server <- function(input, output, session) {
   }, striped = TRUE, align = "lrrrrrr", sanitize.text.function = function(x) x)
   output$tally_note <- renderUI({
     if (nrow(history()) == 0) return(NULL)
-    p(class = "tally-note", paste0("Average % of each colour, over all your ", SETTINGS$things,
-                                   " of that size. The population has 20% of each colour."))
+    p(class = "tally-note", paste0("Average % of each color, over all your ", SETTINGS$things,
+                                   " of that size. The population has 20% of each color."))
   })
 }
 
