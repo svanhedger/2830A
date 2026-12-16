@@ -76,9 +76,9 @@
   kicker: Interactive demo · Sampling
   subtitle: Psychology 2830A
   intro: |
-    Whenever we study a sample, we're hoping it looks like the population we actually care about. This demo uses everyone's favorite research tool, [Skittles](https://imgur.com/gallery/got-ticked-off-about-skittles-posts-so-i-decided-to-make-proper-analysis-r-dataisbeautiful-oc-uy3MN), to show two things that influence whether that hope comes true: **how many** observations we collect (the sample size, *n*), and **how** we collect them (random or biased sampling).
+    Whenever we study a sample, we're hoping it looks like the population we actually care about. This demo uses everyone's favorite research tool, [Skittles](https://imgur.com/gallery/got-ticked-off-about-skittles-posts-so-i-decided-to-make-proper-analysis-r-dataisbeautiful-oc-uy3MN){target="_blank"}, to show two things that influence whether that hope comes true: **how many** observations we collect (the sample size, *n*), and **how** we collect them (random or biased sampling).
 
-    There are five standard Skittle colors: red, purple, orange, yellow, and green. For this demo, we'll assume every color is equally likely (which is the company line of Mars Inc., but is quite vehemently debated in [certain corners of the internet](https://www.reddit.com/r/dataisbeautiful/comments/3sz4hy/colour_distribution_of_4_party_sized_bags_of/)). Anyway, I digress. In this demonstration, Skittle colors will be uniformly distributed - i.e., 20% of each of the five colors.
+    There are five standard Skittle colors: red, purple, orange, yellow, and green. For this demo, we'll assume every color is equally likely (which is the company line of Mars Inc., but is quite vehemently debated in [certain corners of the internet](https://www.reddit.com/r/dataisbeautiful/comments/3sz4hy/colour_distribution_of_4_party_sized_bags_of/){target="_blank"}). Anyway, I digress. In this demonstration, Skittle colors will be uniformly distributed - i.e., 20% of each of the five colors.
   parts:
     - app: SkittlesPack
       heading: "Part 1: Random sampling (opening packs)"
@@ -104,6 +104,6 @@
 
           And because you're scooping from the *top* of the bowl, the bias is strongest when you take only a few. With 1,000 Skittles, you have to dig deep into the bowl, where people haven't had the same chance to pick out the other colors. But even then, the bias is still there: your scoop has more green than the bowl started with.
 
-          **Bigger samples don't fix biased sampling.** To further illustrate this, think about national polls (e.g., assessing political attitudes). These polls often go to enormous efforts to ultimately sample around 1,000 people. That might seem small for capturing the attitudes of millions, but if the pollsters do a good job of sampling randomly, 1,000 is plenty (remember Part 1). If the sampling is biased (e.g., asking donors of a political party only), it doesn't really matter whether you ask 10 people or 100,000: the sample is not likely to reflect the population.
+          **Bigger samples don't fix biased sampling.** To further illustrate this, think about national polls (e.g., assessing political attitudes). These polls often go to enormous efforts to ultimately sample around 1,000 people. That might seem small for capturing the attitudes of millions, but if the pollsters do a good job of sampling randomly, 1,000 is plenty (remember Part 1). If the sampling is biased (e.g., only asking people who have donated money to one specific political party or candidate), it doesn't really matter whether you ask 10 people or 100,000: the sample is not likely to reflect the population.
 
 
