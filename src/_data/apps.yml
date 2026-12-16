@@ -107,3 +107,27 @@
           **Bigger samples don't fix biased sampling.** To further illustrate this, think about national polls (e.g., assessing political attitudes). These polls often go to enormous efforts to ultimately sample around 1,000 people. That might seem small for capturing the attitudes of millions, but if the pollsters do a good job of sampling randomly, 1,000 is plenty (remember Part 1). If the sampling is biased (e.g., only asking people who have donated money to one specific political party or candidate), it doesn't really matter whether you ask 10 people or 100,000: the sample is not likely to reflect the population.
 
 
+
+- name: Power
+  title: Type II Errors and Statistical Power
+  kicker: Interactive demo · Hypothesis testing
+  subtitle: Psychology 2830A
+  intro: |
+    Imagine a study in which participants are randomly assigned to one of two groups before taking a statistics exam. One group watches cute cat videos. The other watches a short documentary on 19th-century tax law in Britain. We compare the two groups' exam scores with an independent-samples *t*-test (two-tailed, α = .05).
+
+    Let's also pretend that we know something no real researcher ever knows: **the cat videos really do improve exam performance.** There is a real effect out there to find. That means the only mistake we can make is to miss it, by failing to reject the null hypothesis. That mistake is a **Type II error**, and its probability is called **β** (beta).
+
+    **Statistical power** is the flip side: the probability that our study *does* reject the null hypothesis when there is a real effect, or 1 − β. Power depends on how big the effect is, and on how many people we test.
+  how: |
+    1. **Set the sample size** (the number of participants in *each* group) and the **effect size** (Cohen's *d*: how big the cat video boost is, in standard deviations).
+    2. **Watch the two distributions.** The navy curve shows the differences between groups we'd expect if there were no effect (the null hypothesis). The red curve shows the differences we'd expect given the real effect. Results beyond the dashed critical values are statistically significant. The shaded red area is power; the grey area is β, the chance of a Type II error.
+    3. **Press "Run the Experiment!"** to collect data at your settings and see whether your study rejects the null hypothesis or makes a Type II error. "Run it 100 times" runs a whole batch at once.
+
+    Notice that a bigger sample makes both curves narrower (a smaller standard error), and a bigger effect pushes the curves further apart. Both of these increase power.
+  height: 900
+  closing: |
+    ## The takeaway
+
+    In real research, we never know the "true" state of the world: we don't know whether the effect we're looking for is real, or how big it is. What we *can* do is design studies that keep both kinds of errors low. The α level (usually .05) limits our chance of a Type I error (finding an effect that isn't there). Power protects us against Type II errors (missing an effect that is there).
+
+    A well-powered study can't *guarantee* that we won't make a Type II error. As you saw, even a study with 90% power misses the effect about 1 time in 10. But it does lower the chances considerably, which makes us more confident in our conclusions. This is why researchers often work out, before collecting any data, how many participants they need to reach a target such as 80% power.
