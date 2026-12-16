@@ -40,6 +40,12 @@
   kind: read-more
   code: T-Distribution/TDist.Rmd
 
+- title: Type II Errors and Statistical Power
+  unit: unit-2
+  topic: Statistical power
+  url: /Power/
+  kind: demo
+
 - title: So, Like, What Is An R-Distribution, Anyway?
   unit: unit-3
   topic: Correlation and Regression
