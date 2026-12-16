@@ -21,6 +21,12 @@
   url: /Skittles/
   kind: demo
 
+- title: Random Assignment to Condition
+  unit: unit-1
+  topic: Experimental design
+  url: /Assignment/
+  kind: demo
+
 - title: The Central Limit Theorem
   unit: unit-1
   topic: Sampling distributions
