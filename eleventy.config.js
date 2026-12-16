@@ -1,8 +1,10 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { load as yamlLoad } from "js-yaml";
 import markdownIt from "markdown-it";
+import markdownItAttrs from "markdown-it-attrs";
 
-const md = markdownIt({ html: true, typographer: true });
+// markdown-it-attrs lets YAML text add attributes in braces, e.g. [link](url){target="_blank"}
+const md = markdownIt({ html: true, typographer: true }).use(markdownItAttrs);
 import fs from "node:fs";
 import path from "node:path";
 
