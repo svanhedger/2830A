@@ -45,7 +45,7 @@ jobs:
           use-public-rspm: true
 
       - name: Install Shinylive
-        run: Rscript -e 'install.packages("shinylive")'
+        run: Rscript -e 'install.packages(c("shinylive", "yaml"))'  # plus any package an app uses (shinylive needs it installed to bundle it)
 
       - name: Cache Shinylive assets
         uses: actions/cache@v4

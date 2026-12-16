@@ -8,7 +8,7 @@
 # Console (or Esc). Run it again after every change.
 #
 # Needs: Node.js (nodejs.org, LTS) and these R packages, installed once with
-#   install.packages(c("shinylive", "httpuv"))
+#   install.packages(c("shinylive", "httpuv", "yaml"))
 #
 # Only want to try the app itself (no page text around it)? Faster:
 #   shiny::runApp("apps/Sampling")
@@ -17,7 +17,7 @@ if (!file.exists("eleventy.config.js"))
   stop("Run this from the 2830A folder: in RStudio, Session > Set Working Directory > Choose Directory...")
 for (pkg in c("shinylive", "httpuv"))
   if (!requireNamespace(pkg, quietly = TRUE))
-    stop('Install the "', pkg, '" package first: install.packages(c("shinylive", "httpuv"))')
+    stop('Install the "', pkg, '" package first: install.packages(c("shinylive", "httpuv", "yaml"))')
 
 win <- .Platform$OS.type == "windows"
 npm <- if (win) "npm.cmd" else "npm"

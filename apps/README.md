@@ -46,5 +46,5 @@ Open the 2830A folder in RStudio (Session > Set Working Directory > Choose Direc
 - **Just the app** (quickest, regular Shiny): `shiny::runApp("apps/Sampling")`
 - **The whole page, as it will look online** (Shinylive, page text included):
   `source("scripts/preview.R")`. It needs Node.js (nodejs.org) and, once,
-  `install.packages(c("shinylive", "httpuv"))`. A browser tab opens at
+  `install.packages(c("shinylive", "httpuv", "yaml"))`. A browser tab opens at
   `http://127.0.0.1:8000/`; press Esc in the Console to stop it.
